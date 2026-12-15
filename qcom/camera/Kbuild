@@ -1,7 +1,8 @@
 DTC_INCLUDE += $(srctree)/../sm8750-modules/qcom/opensource/camera-kernel
 
 ifeq ($(CONFIG_ARCH_SUN), y)
-include $(srctree)/$(src)/config/sun.mk
+# 6.12 passes an absolute $(src) for external builds; older kernels a relative one.
+include $(if $(filter /%,$(src)),$(src),$(srctree)/$(src))/config/sun.mk
 endif
 
 always-y	:= $(dtbo-y) $(dtb-y)

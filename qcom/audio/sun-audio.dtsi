@@ -10,6 +10,8 @@
 &soc {
 	spf_core_platform: spf_core_platform {
 		compatible = "qcom,spf-core-platform";
+		#address-cells = <1>;
+		#size-cells = <1>;
 	};
 
 	lpass_core_hw_vote: vote_lpass_core_hw {
